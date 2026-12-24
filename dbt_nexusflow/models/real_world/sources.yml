@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: retail_real
+    schema: retail_real
+    tables:
+      - name: transaction_lines
+        columns:
+          - name: line_id
+            tests:
+              - unique
+              - not_null

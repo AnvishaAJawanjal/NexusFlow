@@ -1,0 +1,50 @@
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set admin password}
+      NEXUSFLOW_DB_PASSWORD: ${NEXUSFLOW_DB_PASSWORD:?Set app password}
+    volumes:
+      - warehouse_data:/var/lib/postgresql/data
+      - ./docker/init-db.sh:/docker-entrypoint-initdb.d/01-init-db.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  pipeline:
+    build: .
+    image: nexusflow-local
+    command: ["sh", "docker/run-pipeline.sh"]
+    environment:
+      NEXUSFLOW_DB_HOST: database
+      NEXUSFLOW_DB_PASSWORD: ${NEXUSFLOW_DB_PASSWORD}
+      DBT_ENV_SECRET_NEXUSFLOW_PASSWORD: ${NEXUSFLOW_DB_PASSWORD}
+    volumes:
+      - pipeline_data:/app/data
+      - pipeline_logs:/app/logs
+    depends_on:
+      database:
+        condition: service_healthy
+
+  dashboard:
+    build: .
+    image: nexusflow-local
+    environment:
+      NEXUSFLOW_DB_HOST: database
+      NEXUSFLOW_DB_PASSWORD: ${NEXUSFLOW_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:8502:8501"
+    volumes:
+      - pipeline_data:/app/data
+      - pipeline_logs:/app/logs
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully
+
+volumes:
+  warehouse_data:
+  pipeline_data:
+  pipeline_logs:

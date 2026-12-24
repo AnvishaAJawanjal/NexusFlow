@@ -1,0 +1,14 @@
+name: nexusflow
+version: '1.0.0'
+config-version: 2
+
+profile: nexusflow
+
+model-paths: ["models"]
+
+models:
+  nexusflow:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

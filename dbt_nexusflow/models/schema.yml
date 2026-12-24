@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_sales
+    description: Standardized sales records.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+      - name: product_name
+        data_tests:
+          - not_null
+
+  - name: mart_daily_sales
+    columns:
+      - name: order_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_product_performance
+    columns:
+      - name: product_name
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,6 @@
+order_id,customer_id,product,quantity,price,order_date
+1001,501,Laptop,1,55000,2026-12-01
+1002,502,Mouse,2,500,2026-12-02
+1003,503,Keyboard,1,1500,2026-12-03
+1004,501,Monitor,1,12000,2026-12-04
+1005,504,Headphones,2,2000,2026-12-05

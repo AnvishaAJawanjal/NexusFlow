@@ -1,0 +1,40 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.venv-dbt/
+
+dbt_nexusflow/target/
+dbt_nexusflow/logs/
+dbt_nexusflow/.user.yml
+
+# Python environments and cache
+.venv/
+.venv-dbt/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Credentials
+.env
+.env.*
+!.env.example
+standalone_admin_password.txt
+simple_auth_manager_passwords.json*
+airflow.cfg
+airflow.db
+
+# Generated datasets
+data/real_world/
+data/staging/
+data/rejected/
+data/source/
+data/raw/orders_api.csv
+data/raw/orders_database.csv
+
+# Generated logs and dbt artifacts
+logs/
+target/
+dbt_packages/
+.user.yml
