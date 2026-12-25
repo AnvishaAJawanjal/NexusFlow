@@ -98,11 +98,14 @@ df["line_value_gbp"] = (
     df["quantity"] * df["unit_price"]
 ).round(6)
 
-df.to_csv(DATA / ("classified_full.csv" if "--full" in sys.argv else "classified_sample.csv"), index=False)
+if len(df) != len(raw):
+    raise ValueError("Classification changed the row count")
+if not df["line_id"].is_unique:
+    raise ValueError("Duplicate transaction line IDs")
+if df["record_type"].isna().any():
+    raise ValueError("Missing transaction classification")
 
-assert len(df) == len(raw)
-assert df["line_id"].is_unique
-assert df["record_type"].notna().all()
+df.to_csv(DATA / ("classified_full.csv" if "--full" in sys.argv else "classified_sample.csv"), index=False)
 
 print("\n===== TRANSACTION CLASSIFICATION =====\n")
 print(df["record_type"].value_counts().to_string())

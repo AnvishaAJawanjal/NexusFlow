@@ -47,14 +47,18 @@ with psycopg.connect(
 
         total, unique, first, last = cur.fetchone()
 
-assert total == sum(counts.values()) == 541909
-assert unique == total
-assert first == 1 and last == total
-assert {r[0] for r in results} == set(counts)
+if total != sum(counts.values()) or total != 541909:
+    raise ValueError("Warehouse row count mismatch")
+if unique != total or first != 1 or last != total:
+    raise ValueError("Warehouse line IDs must be unique and contiguous")
+if {r[0] for r in results} != set(counts):
+    raise ValueError("Warehouse categories differ from the source")
 
 for category, records, amount in results:
-    assert counts[category] == records
-    assert totals[category] == amount
+    if counts[category] != records:
+        raise ValueError(f"Record count mismatch for {category}")
+    if totals[category] != amount:
+        raise ValueError(f"Monetary value mismatch for {category}")
 
 print("\n===== FULL WAREHOUSE VERIFICATION =====\n")
 print("Total records:", total)

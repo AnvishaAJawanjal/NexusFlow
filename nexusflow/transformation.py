@@ -1,9 +1,10 @@
 ﻿import pandas as pd
+from decimal import Decimal
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-df = pd.read_csv(BASE_DIR / "data/staging/validated_orders.csv")
+df = pd.read_csv(BASE_DIR / "data/staging/validated_orders.csv", converters={"price": Decimal})
 
 # Remove duplicate records
 df = df.drop_duplicates()

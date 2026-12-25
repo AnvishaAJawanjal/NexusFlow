@@ -75,7 +75,9 @@ def nexusflow_etl():
                 str(PROJECT_DIR / ".venv-dbt/Scripts/dbt.exe"),
                 "build",
                 "--project-dir", "dbt_nexusflow",
-                "--profiles-dir", "dbt_nexusflow"
+                "--profiles-dir", "dbt_nexusflow",
+                "--exclude", "source:retail_real",
+                "path:models/real_world", "path:tests/real_world"
             ],
             cwd=PROJECT_DIR,
             env=env,

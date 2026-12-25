@@ -11,7 +11,8 @@ if not files:
 datasets = []
 
 for file in files:
-    df = pd.read_csv(file)
+    # Preserve exact identifiers and prices until validation.
+    df = pd.read_csv(file, dtype=str)
     df["source_file"] = file.name
     datasets.append(df)
 
