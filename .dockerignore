@@ -16,3 +16,4 @@ dbt_nexusflow/target
 dbt_nexusflow/logs
 
 data/real_world/
+pages/1_Real_World_Retail.py

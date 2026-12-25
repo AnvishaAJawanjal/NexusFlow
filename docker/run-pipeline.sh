@@ -9,4 +9,5 @@ python nexusflow/pipeline.py --all-sources --load
 
 /opt/dbt/bin/dbt build \
     --project-dir dbt_nexusflow \
-    --profiles-dir dbt_nexusflow
+    --profiles-dir dbt_nexusflow \
+  --exclude source:retail_real path:models/real_world path:tests/real_world

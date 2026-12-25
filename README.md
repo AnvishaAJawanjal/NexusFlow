@@ -99,7 +99,7 @@ and transformed for analytical purposes.
 - The external retail dataset is historical, not live.
 - The API ingestion example uses a local mock API.
 - Incremental extraction assumes an append-only source.
-- Docker runtime has not been verified.
+- Docker runtime verified for the synthetic ETL workflow.
 - Real-world and synthetic monetary values are kept separate.
 
 ## Security
@@ -111,3 +111,27 @@ virtual environments and logs are excluded from Git.
 ## Author
 
 Developed as a data engineering portfolio project.
+
+
+## Docker Runtime Verification
+
+Successfully tested on Windows using Docker Desktop and WSL2.
+
+- PostgreSQL 17 container: Healthy
+- ETL pipeline and dbt: Successful
+- Streamlit dashboard: Working
+- Revenue: INR 339,500
+- Orders: 18
+- Customers: 13
+
+Create a local `.env` with distinct secure values for
+`NEXUSFLOW_DB_PASSWORD` and `POSTGRES_ADMIN_PASSWORD`.
+
+```bash
+docker compose -p nexusflow-test up --build -d
+```
+
+Dashboard: http://localhost:8502
+
+The Docker deployment supports the synthetic workflow.
+Real-world retail processing and Airflow run separately.
